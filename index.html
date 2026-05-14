@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de vista previa de video en YouTube</title>
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel controls" aria-label="Controles de la vista previa">
+        <h1>Vista previa de video en YouTube</h1>
+        <p class="subtitle">
+          Cargá una miniatura, una imagen de perfil, el título y el canal. También podés pegar imágenes desde el portapapeles usando Ctrl + V.
+        </p>
+  
+        <div class="field">
+          <label for="titleInput">Título del video</label>
+          <input id="titleInput" type="text" value="Ejemplo de titulo de video" maxlength="140" />
+        </div>
+  
+        <div class="field">
+          <label for="channelInput">Nombre del canal</label>
+          <input id="channelInput" type="text" value="Nombre del canal" maxlength="80" />
+        </div>
+  
+        <div class="field upload-box active" id="thumbnailDrop" tabindex="0" data-target="thumbnail">
+          <label>Imagen de thumbnail</label>
+          <p class="hint">Arrastrá una imagen acá, abrila desde tu ordenador, pegala con Ctrl + V o cargala mediante URL.</p>
+          <div class="upload-actions">
+            <button type="button" class="secondary" id="thumbnailFileButton">Abrir imagen</button>
+            <button type="button" class="secondary" data-select-target="thumbnail">Usar para pegado</button>
+            <button type="button" class="danger" id="clearThumbnail">Limpiar</button>
+          </div>
+          <input class="file-input" id="thumbnailFileInput" type="file" accept="image/*" />
+          <div class="url-row">
+            <input id="thumbnailUrlInput" type="url" placeholder="https://ejemplo.com/thumbnail.jpg" />
+            <button type="button" class="primary" id="thumbnailUrlButton">Cargar</button>
+          </div>
+        </div>
+  
+        <div class="field upload-box" id="avatarDrop" tabindex="0" data-target="avatar">
+          <label>Imagen de perfil</label>
+          <p class="hint">Arrastrá una imagen acá, abrila desde tu ordenador, pegala con Ctrl + V o cargala mediante URL.</p>
+          <div class="upload-actions">
+            <button type="button" class="secondary" id="avatarFileButton">Abrir imagen</button>
+            <button type="button" class="secondary" data-select-target="avatar">Usar para pegado</button>
+            <button type="button" class="danger" id="clearAvatar">Limpiar</button>
+          </div>
+          <input class="file-input" id="avatarFileInput" type="file" accept="image/*" />
+          <div class="url-row">
+            <input id="avatarUrlInput" type="url" placeholder="https://ejemplo.com/perfil.jpg" />
+            <button type="button" class="primary" id="avatarUrlButton">Cargar</button>
+          </div>
+        </div>
+      </section>
+  
+      <section class="panel preview-shell" aria-label="Vista previa exportable">
+        <div class="preview-header">
+          <h2>Vista previa</h2>
+          <button type="button" class="primary" id="exportButton">Exportar PNG</button>
+        </div>
+  
+        <div class="youtube-area">
+          <article class="video-card" id="videoCard" aria-label="Tarjeta de video estilo YouTube">
+            <div class="thumbnail-frame" id="thumbnailFrame">
+              <div class="placeholder" id="thumbnailPlaceholder">Cargá una imagen de thumbnail</div>
+            </div>
+  
+            <div class="video-meta">
+              <div class="avatar" id="avatarFrame">
+                <div class="avatar-placeholder" id="avatarPlaceholder">L</div>
+              </div>
+              <div>
+                <h3 class="video-title" id="titlePreview"></h3>
+                <p class="channel-name" id="channelPreview"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+  
+        <p class="status" id="status"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
