@@ -251,44 +251,67 @@ async function exportPreview() {
     const avatarImage = await loadImageForCanvas(state.avatarSrc);
 
     const scale = 2;
-    const width = 460;
-    const thumbnailHeight = Math.round(width * 9 / 16);
+    const padding = 18;
+
+    const cardWidth = 460;
+    const thumbnailHeight = Math.round(cardWidth * 9 / 16);
     const metaTop = thumbnailHeight + 12;
-    const height = thumbnailHeight + 72;
+    const cardHeight = thumbnailHeight + 72;
+
+    const exportWidth = cardWidth + padding * 2;
+    const exportHeight = cardHeight + padding * 2;
 
     const canvas = document.createElement("canvas");
-    canvas.width = width * scale;
-    canvas.height = height * scale;
+    canvas.width = exportWidth * scale;
+    canvas.height = exportHeight * scale;
 
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
+    // Fondo general del PNG
     ctx.fillStyle = "#0f0f0f";
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, exportWidth, exportHeight);
 
+    // Origen interno con padding
+    const originX = padding;
+    const originY = padding;
+
+    // Thumbnail
     ctx.save();
-    roundedRect(ctx, 0, 0, width, thumbnailHeight, 12);
+    roundedRect(ctx, originX, originY, cardWidth, thumbnailHeight, 12);
     ctx.clip();
 
     if (thumbnailImage) {
-      drawCoverImage(ctx, thumbnailImage, 0, 0, width, thumbnailHeight);
+      drawCoverImage(ctx, thumbnailImage, originX, originY, cardWidth, thumbnailHeight);
     } else {
       ctx.fillStyle = "#202020";
-      ctx.fillRect(0, 0, width, thumbnailHeight);
+      ctx.fillRect(originX, originY, cardWidth, thumbnailHeight);
       ctx.fillStyle = "#777";
       ctx.font = "700 18px Arial, Helvetica, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("Cargá una imagen de thumbnail", width / 2, thumbnailHeight / 2);
+      ctx.fillText(
+        "Cargá una imagen de thumbnail",
+        originX + cardWidth / 2,
+        originY + thumbnailHeight / 2
+      );
       ctx.textAlign = "left";
     }
     ctx.restore();
 
-    const avatarX = 0;
-    const avatarY = metaTop;
+    // Avatar
+    const avatarX = originX;
+    const avatarY = originY + metaTop;
     const avatarSize = 42;
+
     ctx.save();
     ctx.beginPath();
-    ctx.arc(avatarX + avatarSize / 2, avatarY + avatarSize / 2, avatarSize / 2, 0, Math.PI * 2);
+    ctx.arc(
+      avatarX + avatarSize / 2,
+      avatarY + avatarSize / 2,
+      avatarSize / 2,
+      0,
+      Math.PI * 2
+    );
     ctx.clip();
 
     if (avatarImage) {
@@ -307,18 +330,19 @@ async function exportPreview() {
     }
     ctx.restore();
 
-    const textX = 54;
+    // Textos
+    const textX = originX + 54;
     const title = refs.titleInput.value.trim() || "Título del video";
     const channel = refs.channelInput.value.trim() || "Nombre del canal";
 
     ctx.fillStyle = "#f1f1f1";
     ctx.font = "700 16px Arial, Helvetica, sans-serif";
     ctx.textBaseline = "top";
-    wrapText(ctx, title, textX, metaTop + 1, width - textX, 20, 2);
+    wrapText(ctx, title, textX, originY + metaTop + 1, cardWidth - 54, 20, 2);
 
     ctx.fillStyle = "#aaaaaa";
     ctx.font = "14px Arial, Helvetica, sans-serif";
-    ctx.fillText(channel, textX, metaTop + 47);
+    ctx.fillText(channel, textX, originY + metaTop + 47);
 
     const link = document.createElement("a");
     link.download = "youtube-thumbnail-preview.png";
